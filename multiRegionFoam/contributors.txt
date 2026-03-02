@@ -1,0 +1,9 @@
+List of contributors (generated from git shortlog)
+
+   346	Holger Marschall <holgermarschall@yahoo.de>
+   267	Constantin Habes <constantin.habes@tu-darmstadt.de>
+   114	Heba Alkafri <heba.alkafri@tu-darmstadt.de>
+    33	Lucas Huefner <lucas.huefner@tu-darmstadt.de>
+    15	Steffen Hess <s.hess@fz-juelich.de>
+     7	Philip Cardiff <philip.cardiff@ucd.ie>
+     3	Danial Khazaei <khazaeidanial@gmail.com>

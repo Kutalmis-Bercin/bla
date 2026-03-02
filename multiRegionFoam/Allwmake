@@ -1,0 +1,57 @@
+#!/bin/bash
+
+source etc/bashrc
+
+# Replace mandatory files in the main foam libraries
+(cd filesToReplace && ./AllcheckMandatory)
+if [ $? -ne 0 ]
+then
+    echo "Fix the filesToReplaceInOF above!"
+    exit 1
+fi
+
+set -x
+
+wmakeLnInclude -f src/.
+
+while getopts ":b" option; do
+   case $option in
+
+      b) # compile with bear
+         bear -- dependencies/movingReferenceFrame/Allwmake
+
+         bear --append -- wmake libso src/multiRegionSystem
+         bear --append -- wmake libso src/dynamicFvMesh
+         bear --append -- wmake libso src/functionObjects
+
+         bear --append -- wmake applications/utilities/calcCurvature
+         bear --append -- wmake applications/utilities/checkFaMesh
+
+         bear --append -- wmake applications/solvers/multiRegionFoam
+
+         exit;;
+     \?) # Invalid option
+         echo "Error: Invalid option"
+         exit;;
+   esac
+done
+
+(cd dependencies/movingReferenceFrame/ && ./Allwmake )
+
+wmake libso src/multiRegionSystem
+wmake libso src/dynamicFvMesh
+wmake libso src/functionObjects
+
+wmake applications/utilities/calcCurvature
+wmake applications/utilities/checkFaMesh
+
+wmake applications/solvers/multiRegionFoam
+
+
+# Replace optional files in the main foam libraries
+(cd filesToReplace && ./AllcheckOptional)
+if [ $? -ne 0 ]
+then
+    echo "Please consider to fix the filesToReplace above if you want to run cases wih AMR!"
+    exit 1
+fi

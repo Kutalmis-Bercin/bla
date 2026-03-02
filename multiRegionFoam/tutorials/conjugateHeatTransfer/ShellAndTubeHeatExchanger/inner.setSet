@@ -1,0 +1,2 @@
+faceSet innerToSolidZone new patchToFace inner_to_solid;
+quit;
